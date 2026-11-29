@@ -6,11 +6,12 @@
 * `getToAddresses()`, `getCcAddresses()`, `getBccAddresses()`, `getReplyToAddresses()` and `getAllRecipientAddresses()` now accept an optional `$includeQueued` boolean argument to also return addresses with IDN that are queued until `send()` is called, and are thus otherwise invisible until that happens. See #2565.
 * Ensure that all `trim` calls have a consistent, explicit character list to avoid different behaviour in PHP 8.6.
 * OAuth requests that receive a refresh token will only update the stored refresh token if one is present in the response.
-* Added Kazakh language translation, thanks to @rgusseinov.
-* Make use of BadSMTP's message saving to apply DKIM tests to received messages.
 * Further to the deprecation of `parseAddresses()` in 7.2.0, calling `parseSimplerAddresses()` when the IMAP extension is not available will no longer trigger a runtime notice. Plan to stop relying on PHPMailer for this function! See #3359.
+* Make use of BadSMTP's message saving to apply DKIM tests to received messages.
+* Added Kazakh language translation, thanks to @rgusseinov.
+* Completed the German, French, Spanish, Italian, Portuguese, Brazilian Portuguese, Swedish and Catalan translations. See #24.
 
-## 7.2.0
+## Version 7.2.0 (November 7th, 2026)
 * XOAUTH authentication with long tokens could report success when it had failed.
 * S/MIME signed messages no longer contain bare LF line breaks.
 * `PHPMailer::parseAddresses()` is deprecated, and will be removed in 8.0; it's too difficult to maintain consistently with the removal of the PHP IMAP extension, and it is the only part of PHPMailer that handles existing messages.
