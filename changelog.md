@@ -2,6 +2,7 @@
 
 ## WIP
 * S/MIME encryption (CMS, PHP 8.0+, RSA and EC certificates) with the new `encrypt()` method, optionally combined with `sign()` (signed first, then encrypted) and DKIM (which signs the encrypted message). Every recipient needs a valid certificate; otherwise nothing is sent. Without `encrypt()`, messages are unchanged. Builds on #1611 by @ratatine. See #127.
+* New `dsnRet` and `dsnEnvid` properties add the DSN `RET` and `ENVID` parameters (RFC 3461) to the SMTP `MAIL` command, if the server supports DSN. Based on #2157 by @vjardin.
 * `DKIM_BodyC()` no longer canonicalizes a body of `"0"` as an empty body, which made the DKIM body hash wrong for such messages.
 
 ## Version 7.4.1 (December 4th, 2026)
